@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Liebre Y La Tortuga</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/Style.css">
+  <link rel="icon" href="/IMG/Imagen1.png">
+</head>
+
+<body>
+
+  <nav>
+    <div class="brand">
+      <img src="/IMG/Imagen1.png" width="70px" height="30px" alt="">
+      <svg viewBox="0 0 60 60">
+        <circle cx="30" cy="30" r="30" fill="#2F8F63" />
+        <path d="M20 38 Q30 20 40 38" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" />
+        <circle cx="24" cy="28" r="2.4" fill="#fff" />
+        <circle cx="36" cy="28" r="2.4" fill="#fff" />
+      </svg>
+      Más Allá de la Meta: Aprendiendo Física a través de la Simulación.
+      <svg viewBox="0 0 60 60">
+        <circle cx="30" cy="30" r="30" fill="#2F8F63" />
+        <path d="M20 38 Q30 20 40 38" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" />
+        <circle cx="24" cy="28" r="2.4" fill="#fff" />
+        <circle cx="36" cy="28" r="2.4" fill="#fff" />
+      </svg>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="carrera">🏁 Carrera</button>
+      <button class="tab-btn" data-tab="simulador">🎮 Simulador</button>
+      <button class="tab-btn" data-tab="ejercicio">🧩 Ejercicio</button>
+      <button class="tab-btn" data-tab="formulas">📐 Fórmulas</button>
+      <button class="tab-btn" data-tab="informacion">💫 Mas informacion</button>
+    </div>
+  </nav>
+
+  <!-- ============ CARRERA============ -->
+  <div class="view active" id="view-carrera">
+    <div class="hero">
+      <div class="hero-inner">
+        <span class="eyebrow">PROYECTO FISICA I</span>
+        <h1>La liebre y la tortuga,<br>corriendo con <span>física real</span></h1>
+        <p>Un simulador de MRU (movimiento rectilíneo uniforme) inspirado en el clásico problema de la liebre que se
+          detiene a burlarse... y la tortuga que casi la alcanza.</p>
+        <div class="cta-row">
+          <button class="btn btn-primary" data-goto="ejercicio">🧩 Resolver el ejercicio</button>
+          <button class="btn btn-ghost" data-goto="simulador">🎮 Ir al simulador</button>
+        </div>
+      </div>
+
+      <div class="hero-track-wrap">
+        <svg id="heroTrackSvg" viewBox="0 0 1000 220" preserveAspectRatio="xMidYMax meet">
+          <defs>
+            <path id="heroPath" d="M 30 170 C 200 60, 340 210, 500 120 S 800 40, 970 120" />
+          </defs>
+          <use href="#heroPath" stroke="#B97E45" stroke-width="26" fill="none" stroke-linecap="round" />
+          <use href="#heroPath" stroke="#D9A066" stroke-width="20" fill="none" stroke-linecap="round" />
+          <g transform="translate(20,150)">
+            <rect x="-4" y="-42" width="4" height="42" fill="#5B4632" />
+            <rect x="0" y="-42" width="14" height="10" fill="#1F3D2B" />
+            <rect x="0" y="-32" width="14" height="10" fill="#fff" />
+          </g>
+          <g transform="translate(958,100)">
+            <rect x="-4" y="-46" width="4" height="46" fill="#5B4632" />
+            <rect x="0" y="-46" width="16" height="10" fill="#1F3D2B" />
+            <rect x="0" y="-36" width="16" height="10" fill="#fff" />
+            <rect x="0" y="-26" width="16" height="10" fill="#1F3D2B" />
+          </g>
+          <g id="heroLiebre"></g>
+          <g id="heroTortuga"></g>
+        </svg>
+      </div>
+
+      <div class="hero-inner" style="padding-bottom:2rem;">
+        <div class="facts">
+          <div class="fact-card">
+            <div class="mono">01 — TORTUGA</div>
+            <h3>MRU constante</h3>
+            <p>Avanza paso a paso, sin detenerse, siempre a su misma rapidez máxima: d = v·t.</p>
+          </div>
+          <div class="fact-card">
+            <div class="mono">02 — LIEBRE</div>
+            <h3>Corre y se detiene</h3>
+            <p>Recorre una parte a toda velocidad, se detiene a descansar (o a burlarse) y luego retoma.</p>
+          </div>
+          <div class="fact-card">
+            <div class="mono">03 — FINAL DE FOTOGRAFÍA</div>
+            <h3>¿Cuánto puede pausar?</h3>
+            <p>Calculamos justo cuánto tiempo puede descansar la liebre para llegar empatada con la tortuga.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SIMULADOR ============ -->
+  <div class="view" id="view-simulador">
+    <section class="wrap">
+      <div class="panel-title">
+        <h2>Simulador de carrera</h2><span class="vs-badge">LIEBRE VS TORTUGA</span>
+      </div>
+      <p class="panel-sub">Cada corredor se mueve a rapidez constante. Puedes darle a cualquiera de los dos un tramo de
+        pausa: define a qué distancia se detiene y por cuánto tiempo. Ajusta los valores y presiona Correr.</p>
+
+      <div class="race-grid">
+        <div class="racer-card liebre">
+          <div class="racer-head">
+            <svg viewBox="0 0 60 60">
+              <ellipse cx="30" cy="38" rx="18" ry="14" fill="#F3E4D2" />
+              <circle cx="30" cy="22" r="12" fill="#F3E4D2" />
+              <ellipse cx="22" cy="8" rx="4" ry="14" fill="#F3E4D2" />
+              <ellipse cx="38" cy="8" rx="4" ry="14" fill="#F3E4D2" />
+              <ellipse cx="22" cy="8" rx="2" ry="9" fill="#F6B8C7" />
+              <ellipse cx="38" cy="8" rx="2" ry="9" fill="#F6B8C7" />
+              <circle cx="26" cy="21" r="1.6" fill="#3E2B1F" />
+              <circle cx="34" cy="21" r="1.6" fill="#3E2B1F" />
+            </svg>
+            <h3>Liebre</h3>
+          </div>
+          <div class="field"><label>Rapidez máxima <span class="unit">(m/s)</span></label><input type="number"
+              id="s_l_v" value="8" step="0.1"></div>
+          <div class="field"><label>Se detiene a los <span class="unit">(m)</span></label><input type="number"
+              id="s_l_pauseAt" value="800" step="10"></div>
+          <div class="field"><label>Duración de la pausa <span class="unit">(s)</span></label><input type="number"
+              id="s_l_pauseDur" value="60" step="1" min="0"></div>
+          <div class="field"><label>Retraso de salida <span class="unit">(s)</span></label><input type="number"
+              id="s_l_delay" value="0" step="0.5" min="0"></div>
+        </div>
+
+        <div class="vs-mid">
+          <div class="vs-circle">VS</div>
+        </div>
+
+        <div class="racer-card tortuga">
+          <div class="racer-head">
+            <svg viewBox="0 0 60 60">
+              <ellipse cx="30" cy="34" rx="19" ry="14" fill="#2F8F63" />
+              <ellipse cx="30" cy="34" rx="19" ry="14" fill="none" stroke="#1F5C3F" stroke-width="1.5" />
+              <path d="M18 30 L30 24 L42 30 M18 38 L30 44 L42 38 M30 24 L30 44" stroke="#1F5C3F" stroke-width="1.2"
+                fill="none" />
+              <circle cx="12" cy="40" r="7" fill="#CDE7C9" />
+              <circle cx="9" cy="38" r="1.3" fill="#2A2A2A" />
+              <ellipse cx="22" cy="47" rx="3" ry="4" fill="#CDE7C9" />
+              <ellipse cx="38" cy="47" rx="3" ry="4" fill="#CDE7C9" />
+            </svg>
+            <h3>Tortuga</h3>
+          </div>
+          <div class="field"><label>Rapidez máxima <span class="unit">(m/s)</span></label><input type="number"
+              id="s_t_v" value="0.2" step="0.01"></div>
+          <div class="field"><label>Se detiene a los <span class="unit">(m, 0 = nunca)</span></label><input
+              type="number" id="s_t_pauseAt" value="0" step="10"></div>
+          <div class="field"><label>Duración de la pausa <span class="unit">(s)</span></label><input type="number"
+              id="s_t_pauseDur" value="0" step="1" min="0"></div>
+          <div class="field"><label>Retraso de salida <span class="unit">(s)</span></label><input type="number"
+              id="s_t_delay" value="0" step="0.5" min="0"></div>
+        </div>
+      </div>
+
+      <div class="run-row">
+        <div class="field inline"><label>Distancia a la meta <span class="unit">(m)</span></label><input type="number"
+            id="s_meta_d" value="1000" step="10" min="1"></div>
+        <button class="btn btn-primary" id="s_runBtn">▶ Correr</button>
+      </div>
+
+      <div class="track-stage">
+        <div class="countdown-overlay">
+          <div class="countdown-num" id="s_countdownNum">3</div>
+        </div>
+        <svg class="race-svg" id="s_raceSvg" viewBox="0 0 1000 220" preserveAspectRatio="xMidYMax meet">
+          <defs>
+            <path id="s_racePath" d="M 30 170 C 200 60, 340 210, 500 120 S 800 40, 970 120" />
+          </defs>
+          <use href="#s_racePath" stroke="#B97E45" stroke-width="26" fill="none" stroke-linecap="round" />
+          <use href="#s_racePath" stroke="#D9A066" stroke-width="20" fill="none" stroke-linecap="round" />
+          <g transform="translate(20,150)">
+            <rect x="-4" y="-42" width="4" height="42" fill="#5B4632" />
+            <rect x="0" y="-42" width="14" height="10" fill="#1F3D2B" />
+            <rect x="0" y="-32" width="14" height="10" fill="#fff" />
+          </g>
+          <g transform="translate(958,100)">
+            <rect x="-4" y="-46" width="4" height="46" fill="#5B4632" />
+            <rect x="0" y="-46" width="16" height="10" fill="#1F3D2B" />
+            <rect x="0" y="-36" width="16" height="10" fill="#fff" />
+            <rect x="0" y="-26" width="16" height="10" fill="#1F3D2B" />
+          </g>
+          <g id="s_raceLiebre"></g>
+          <g id="s_raceTortuga"></g>
+        </svg>
+      </div>
+
+      <div class="hud">
+        <div class="hud-card">
+          <div class="hud-top"><span>🐇 Liebre</span><span id="s_hud_l_pct">0%</span></div>
+          <div class="hud-bar">
+            <div class="hud-fill liebre" id="s_hud_l_fill"></div>
+          </div>
+          <div class="hud-readout"><span id="s_hud_l_dist">0.00 m</span><span id="s_hud_l_vel">0.00 m/s</span></div>
+        </div>
+        <div class="hud-card">
+          <div class="hud-top"><span>🐢 Tortuga</span><span id="s_hud_t_pct">0%</span></div>
+          <div class="hud-bar">
+            <div class="hud-fill tortuga" id="s_hud_t_fill"></div>
+          </div>
+          <div class="hud-readout"><span id="s_hud_t_dist">0.00 m</span><span id="s_hud_t_vel">0.00 m/s</span></div>
+        </div>
+      </div>
+
+      <div class="results">
+        <div class="result-card">
+          <h4>🐇 Liebre</h4>
+          <div class="result-line"><span>Llega a meta en</span><b id="s_res_l_time">—</b></div>
+          <div id="s_l_winner"></div>
+        </div>
+        <div class="result-card">
+          <h4>🐢 Tortuga</h4>
+          <div class="result-line"><span>Llega a meta en</span><b id="s_res_t_time">—</b></div>
+          <div id="s_t_winner"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ EJERCICIO ============ -->
+  <div class="view" id="view-ejercicio">
+    <section class="wrap">
+      <div class="panel-title">
+        <h2>Ejercicio: final de fotografía</h2>
+      </div>
+      <p class="panel-sub">El problema clásico de "modelos de análisis: la partícula bajo velocidad constante" —
+        resuelto paso a paso y simulado en la pista.</p>
+
+      <div class="exercise-card">
+        <span class="exercise-tag">Enunciado (resumen)</span>
+        <p>Una liebre y una tortuga compiten en una carrera de <b>1.00 km</b>. La tortuga camina sin parar a su rapidez
+          máxima y constante de <b>0.200 m/s</b> en línea recta hacia la meta. La liebre corre a su rapidez máxima de
+          <b>8.00 m/s</b> durante los primeros <b>0.800 m</b> y luego se detiene a descansar (burlándose de la tortuga)
+          antes de reanudar la carrera.
+        </p>
+        <p><b>Pregunta:</b> ¿qué tan cerca de la meta puede la liebre dejar que se le acerque la tortuga antes de
+          reanudar la carrera, de modo que gane justo en un final de fotografía (ambas llegan al mismo tiempo)?</p>
+
+        <div class="ex-grid">
+          <div class="field"><label>Distancia total <span class="unit">(m)</span></label><input type="number" id="e_D"
+              value="1000" step="10"></div>
+          <div class="field"><label>Rapidez liebre <span class="unit">(m/s)</span></label><input type="number" id="e_vL"
+              value="8" step="0.1"></div>
+          <div class="field"><label>Tramo antes de parar <span class="unit">(m)</span></label><input type="number"
+              id="e_pauseAt" value="800" step="10"></div>
+          <div class="field"><label>Rapidez tortuga <span class="unit">(m/s)</span></label><input type="number"
+              id="e_vT" value="0.2" step="0.01"></div>
+        </div>
+
+        <button class="btn btn-shell" id="e_solveBtn">Calcular final de fotografía</button>
+
+        <div class="answer-box" id="e_answerBox" style="display:none;">
+          <div>La liebre puede dejar que la tortuga se acerque hasta:</div>
+          <div class="big" id="e_answerBig">—</div>
+          <div class="mono" id="e_answerSub" style="font-size:.85rem; color:var(--ink-soft); margin-top:.3rem;"></div>
+        </div>
+
+        <div class="steps" id="e_steps" style="display:none;"></div>
+
+        <div class="cta-row" style="justify-content:flex-start; margin-top:1.1rem;">
+          <button class="btn btn-primary" id="e_simulateBtn" style="display:none;">▶ Ver esta carrera en el
+            Simulador</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ FORMULAS ============ -->
+  <div class="view" id="view-formulas">
+    <section class="wrap">
+      <div class="panel-title">
+        <h2>Fórmulas y ejercicios</h2>
+      </div>
+      <p class="panel-sub">Elige una fórmula del listado, o escribe la tuya propia en "Fórmula personalizada" — por
+        ejemplo, la ecuación del empate de este mismo problema.</p>
+
+      <div class="formula-grid">
+        <div class="formula-list" id="formulaList"></div>
+
+        <div class="solver">
+          <h3 id="solverName">—</h3>
+          <div class="fexpr-big" id="solverExpr">—</div>
+
+          <div id="customBlock" style="display:none; margin-bottom:1rem;">
+            <div class="field"><label>Escribe tu fórmula (usa "=")</label>
+              <input type="text" id="customFormulaInput" placeholder="ej: D/vt = pauseAt/vl + pausa + (D-pauseAt)/vl">
+            </div>
+            <p class="hint">Usa nombres cortos de variable y operadores + − * / ^. Luego presiona "Detectar variables".
+            </p>
+            <button class="btn btn-ghost" id="detectVarsBtn">Detectar variables</button>
+          </div>
+
+          <div class="target-row">
+            <label>Resolver para</label>
+            <select id="targetSelect"></select>
+          </div>
+
+          <div class="solver-fields" id="solverFields"></div>
+
+          <button class="btn btn-primary" id="solveBtn">Calcular</button>
+
+          <div class="steps" id="stepsOut" style="display:block;">Selecciona una fórmula y completa los datos para ver
+            el desarrollo aquí.</div>
+
+          <div class="presets" id="presetRow"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+
+  <!-- ============ INFORMACION ============ -->
+
+  <div class="view" id="view-informacion">
+    <section class="wrap">
+      <div class="panel-title">
+        <h2>La Tortuga Y La Liebre</h2>
+      </div>
+      <p class="panel-sub">En base a la creacion de nuestro proyecto de la clase de Fisica I, este apartado muestra las
+        funciones de este simulador.</p>
+
+      <div class="exercise-card">
+        <span class="exercise-tag">INTRODUCCION</span>
+        <p>El presente proyecto de la clase de Fisica I, tiene como
+          finalidad diseñar e implementar un simulador web interactiva que permita resolver un problema de cinemática
+          relacionado con el movimiento rectilíneo uniforme.
+          El ejercicio plantea una carrera entre una liebre y una tortuga, donde ambas se desplazan
+          a velocidades constantes y se busca determinar el punto máximo al que puede acercarse la liebre antes de
+          reanudar la carrera sin perder frente a la tortuga.
+        </p>
+        <p> Y poder aplicar los conceptos básicos de la cinemática, como la relación entre distancia, velocidad y
+          tiempo, para realizar los cálculos de manera automática y mostrar el resultado de forma clara al usuario.
+          Además, este proyecto permitirá integrar conocimientos de programación web mediante la creación de una
+          interfaz sencilla e interactiva en HTML, facilitando el ingreso de datos y la visualización de los resultados.
+        </p>
+      </div>
+
+      <div class="exercise-card">
+        <span class="exercise-tag">OBJETIVO</span>
+        <p>Desarrollar un programa informático que simule el movimiento de la liebre y la tortuga en una carrera de 1.00
+          km, aplicando los principios del Movimiento Rectilíneo Uniforme (MRU) para determinar la distancia mínima
+          desde la meta en la que la liebre puede detenerse sin perder la competencia.
+        </p>
+
+      </div>
+      <div class="exercise-card">
+        <span class="exercise-tag">DESCRIPCION DEL PROYECTO</span>
+        <p>Desarrollamos una página web educativa e interactiva para enseñar el uso de conceptos básicos de Física y
+          Matemática con ejemplos prácticos. Nuestra web fue desarrollada con herramientas de desarrollo web (HTML, CSS)
+          y animación con el fin de mostrar la información de manera ordenada y visualmente atractiva que la hiciera más
+          fácil de comprender.
+          El tópico del proyecto gira en torno a la fábula de la tortuga y la liebre, para la cual se realiza un
+          análisis cinemático conceptual, en el que intervienen la velocidad, el tiempo y la distancia. De este modo, el
+          usuario ve los cálculos realizados y obtiene como resultado quién gana la carrera en función de los datos
+          introducidos.
+        </p>
+        <p>
+          Desde la página web puedes cambiar valores como la velocidad de los personajes o su tiempo y obtenerás
+          diferentes resultados en cada simulación. Así, el proyecto no ofrece solo una respuesta única, sino que brinda
+          una experiencia interactiva donde el usuario puede saltar entre diferentes escenarios y percibir cómo varían
+          los resultados según modifique los datos.
+          <br><strong>Además, la plataforma está organizada en diferentes botones o secciones, que son:</strong>
+          <br>
+          <li>Introducción: Exponer el objetivo y tema del proyecto</li>
+          <br>
+          <li>Ejercicios: Contiene problemas prácticos de velocidad, tiempo y distancia.</li>
+          <br>
+          <li>Fórmulas: Se explican las ecuaciones utilizadas para resolver los ejercicios físicos.</li>
+        </p>
+      </div>
+
+      <div class="exercise-card">
+        <span class="exercise-tag">LOGROS</span>
+        <p>Objetivo logrado del proyecto Demostrar mediante una simulación el comportamiento del movimiento rectilíneo
+          uniforme (MRU), aplicando las relaciones entre distancia, velocidad y tiempo para analizar el recorrido de la
+          tortuga y la liebre, comparando los resultados teóricos con los obtenidos en la simulación. Logros del
+          proyecto Se logró cumplir con el objetivo general del proyecto al desarrollar la simulación del ejercicio de
+          la tortuga y la liebre, aplicando correctamente los principios del movimiento rectilíneo uniforme (MRU).
+        </p>
+      </div>
+
+      <div class="exercise-card">
+        <span class="exercise-tag">CONCLUCIONES</span>
+        <p>A través de las ecuaciones de movimiento rectilíneo uniforme (MRU) y variado (MRUV), se comprueba que la
+          velocidad constante de la tortuga supera el rendimiento intermitente de la liebre. La física del proyecto
+          evidencia alta velocidad y aceleración.
+        </p>
+
+        <p>El desarrollo del código permitió transformar una fábula en un modelo computacional. Mediante la simulación
+          de variables como posición, tiempo, aceleración y descansos, la programación sirvió para visualizar en tiempo
+          real cómo pequeños parámetros (como la duración de la siesta de la liebre) cambian drásticamente el resultado
+          de la carrera, validando las leyes de la física de forma interactiva.</p>
+
+      </div>
+    </section>
+  </div>
+
+
+
+  <footer class="footer">
+    <section class="footer__container container">
+      <h3 class="footer__copyright">"El exito no es de quien empieza mas rapido, sino de quien no se detiene."
+      </h3>
+  </footer>
+
+  <script src="/script.js"> </script>
+</body>
+
+</html>
